@@ -1,0 +1,2 @@
+module Core
+singleton Main 0.1 Main.qml

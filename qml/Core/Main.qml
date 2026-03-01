@@ -1,8 +1,10 @@
 pragma Singleton
 
+import QtCore
+
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Layouts
+import QtQuick.Dialogs
 
 import org.kde.kirigami as Kirigami
 
@@ -10,27 +12,21 @@ Kirigami.ApplicationWindow {
     width: 640
     height: 480
     visible: true
-    title: "Hello World"
+    title: "Docrush"
 
-    readonly property list<string> texts: ["Hallo Welt", "Hei maailma", "Hola Mundo", "Привет мир"]
-
-    function setText() {
-        var i = Math.round(Math.random() * 3);
-        text.text = texts[i];
-    }
-
-    ColumnLayout {
+    Kirigami.Page {
         anchors.fill: parent
 
-        Text {
-            id: text
-            text: "Hello World"
-            Layout.alignment: Qt.AlignHCenter
-        }
-        Button {
-            text: "Click me"
-            Layout.alignment: Qt.AlignHCenter
-            onClicked: setText()
-        }
+            Button {
+                anchors.centerIn: parent
+                text: "Choose File"
+                onClicked: fileDialog.open()
+            }
+    }
+
+    FileDialog {
+        id: fileDialog
+        currentFolder: StandardPaths.standardLocations(StandardPaths.DocumentsLocation)[0]
+        nameFilters: ["PDF Files (*.pdf)"]
     }
 }

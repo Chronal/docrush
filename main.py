@@ -4,12 +4,12 @@ import sys
 from pathlib import Path
 
 from PySide6.QtQml import QQmlApplicationEngine
-from PySide6.QtGui import QGuiApplication
+from PySide6.QtWidgets import QApplication
 
 QML_MODULES_PATH = Path(__file__).parent / 'qml'
 
 if __name__ == "__main__":
-    app = QGuiApplication(sys.argv)
+    app = QApplication(sys.argv)
     engine = QQmlApplicationEngine()
 
     engine.addImportPath(QML_MODULES_PATH)
